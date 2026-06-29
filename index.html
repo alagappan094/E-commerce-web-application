@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>ShopVerse Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Orbitron:wght@700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav>
+
+<h1 class="logo">ShopVerse</h1>
+
+<div>
+
+<input
+type="text"
+id="search"
+placeholder="Search products..."
+onkeyup="searchProduct()">
+
+<button>
+🛒 Cart
+<span id="cart">0</span>
+</button>
+
+</div>
+
+</nav>
+
+
+<header>
+
+<div class="hero">
+
+<h1>Future Shopping Experience</h1>
+
+<p>
+Amazing products with massive discounts
+</p>
+
+<button>
+Shop Now
+</button>
+
+</div>
+
+</header>
+
+
+<section>
+
+<h2>Categories</h2>
+
+<div class="categories">
+
+<div class="category">
+📱 Electronics
+</div>
+
+<div class="category">
+👕 Fashion
+</div>
+
+<div class="category">
+👟 Shoes
+</div>
+
+<div class="category">
+⌚ Watches
+</div>
+
+<div class="category">
+💻 Laptops
+</div>
+
+</div>
+
+</section>
+
+
+<section>
+
+<h2>Trending Products</h2>
+
+<div class="products">
+
+
+<div class="product">
+
+<img src="https://picsum.photos/300/250?1">
+
+<h3>Smart Watch</h3>
+
+<p>$99</p>
+
+<div>
+
+<button onclick="cartAdd()">
+🛒 Add
+</button>
+
+<button>
+❤️
+</button>
+
+</div>
+
+</div>
+
+
+<div class="product">
+
+<img src="https://picsum.photos/300/250?2">
+
+<h3>Headphones</h3>
+
+<p>$120</p>
+
+<div>
+
+<button onclick="cartAdd()">
+🛒 Add
+</button>
+
+<button>
+❤️
+</button>
+
+</div>
+
+</div>
+
+
+<div class="product">
+
+<img src="https://picsum.photos/300/250?3">
+
+<h3>Gaming Mouse</h3>
+
+<p>$50</p>
+
+<div>
+
+<button onclick="cartAdd()">
+🛒 Add
+</button>
+
+<button>
+❤️
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section>
+
+<h2>Flash Sale</h2>
+
+<div class="timer">
+
+⏰ Offer ends in:
+
+<span id="time">
+
+10:00
+
+</span>
+
+</div>
+
+</section>
+
+
+<section>
+
+<h2>Customer Reviews</h2>
+
+<div class="review">
+
+⭐⭐⭐⭐⭐
+
+<p>
+Excellent shopping experience
+</p>
+
+</div>
+
+<div class="review">
+
+⭐⭐⭐⭐⭐
+
+<p>
+Fast delivery and good quality
+</p>
+
+</div>
+
+</section>
+
+
+<script>
+
+let c=0;
+
+function cartAdd(){
+
+c++;
+
+document.getElementById("cart")
+.innerHTML=c;
+
+}
+
+function searchProduct(){
+
+let input=
+document.getElementById("search")
+.value.toUpperCase();
+
+let products=
+document.querySelectorAll(".product");
+
+products.forEach(product=>{
+
+let text=
+product.innerText;
+
+product.style.display=
+text.toUpperCase()
+.includes(input)
+?"block":"none";
+
+});
+
+}
+
+let count=600;
+
+setInterval(function(){
+
+let minutes=
+Math.floor(count/60);
+
+let seconds=
+count%60;
+
+document.getElementById("time")
+.innerHTML=
+minutes+":"+seconds;
+
+count--;
+
+},1000);
+
+</script>
+
+</body>
+
+</html>
